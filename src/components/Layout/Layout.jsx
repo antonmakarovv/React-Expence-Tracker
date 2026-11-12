@@ -6,7 +6,9 @@ export default function Layout() {
     <div className={styles.index}>
       <header>
         <nav>
-          <NavLink to='/'>Добавить</NavLink>
+          <NavLink className={styles.navLink} to='/'>Главная</NavLink>
+          <NavLink className={styles.navLink} to='/transaction_form'>Добавить</NavLink>
+          <NavLink className={styles.navLink} to='/setting'>Настройки</NavLink>
         </nav>
       </header>
       <main>
