@@ -1,14 +1,67 @@
+import { useState } from "react";
+import "./TransactionForm.css";
+
 export default function TransactionForm() {
+  const [type, setType] = useState("income");
+  const [amount, setAmount] = useState(1);
+  const [date, setDate] = useState("");
+  const [description, setDescription] = useState("");
+
   return (
-    <div>
+    <form className="form">
+      <div>
+        <label>
+          <input
+            type="radio"
+            name="type"
+            value="income"
+            defaultChecked
+            onChange={(e) => setType(e.target.value)}
+          />
+          Income
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="type"
+            value="expense"
+            onChange={(e) => setType(e.target.value)}
+          />
+          Expense
+        </label>
+      </div>
       <label>
-        Dep
-        <input type='radio' name='type'/>
+        Amount
+        <input
+          type="number"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          name="amount"
+          min={1}
+        />
       </label>
       <label>
-        Exp
-        <input type='radio' name='type'/>
+        Date
+        <input
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          name="date"
+          required
+        />
       </label>
-    </div>
-  )
+      <div className='text-area'>
+        <label>
+          Description
+          <textarea
+            cols="20"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows="4"
+          ></textarea>
+        </label>
+      </div>
+      <button type="submit">Add Transaction</button>
+    </form>
+  );
 }
