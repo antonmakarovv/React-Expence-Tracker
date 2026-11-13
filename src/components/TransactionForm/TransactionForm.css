@@ -1,57 +1,126 @@
 .form {
   display: flex;
   flex-direction: column;
-  padding: 10px;
-  width: 30%;
-  margin: 0 auto;
+  gap: 18px;
+  width: 100%;
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e8eaed;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-label {
-  padding: 5px 10px;
-  font-size: clamp(1rem, 1.5rem, 2rem);
+.form * {
+  box-sizing: border-box;
 }
 
-input:not(input[type='radio']) {
-  margin: 0 10px;
-  padding: 10px;
-  width: 74%;
-  
-  &[type='date'] {
-    margin-left: 40px;
-  }
+.form > div {
+  display: flex;
+  gap: 8px;
 }
 
-.text-area {
+.form > div label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #4b5563;
+  border: 1px solid #e8eaed;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.form > div label:hover {
+  background: #f9fafb;
+}
+
+.form > div label:has(input:checked) {
+  border-color: #111827;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.form input[type="radio"] {
+  margin: 0;
+  accent-color: #111827;
+  cursor: pointer;
+}
+
+.form > label,
+.form .text-area label {
   display: flex;
   flex-direction: column;
-
+  gap: 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
 }
 
-textarea {
-  display: block;
+.form input:not([type="radio"]),
+.form textarea {
   width: 100%;
-  max-width: 100%;
-  max-height: 200px;
-  margin: 10px 0;
+  margin: 0;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #e8eaed;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-button {
-  width: 200px;
-  margin: 0 auto;
-  padding: 10px;
-  font-size: large;
+.form input:not([type="radio"]):focus,
+.form textarea:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+}
+
+.form input[type="date"] {
+  margin-left: 0;
+}
+
+.form .text-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form textarea {
+  min-height: 92px;
+  max-height: 200px;
+  resize: vertical;
+}
+
+.form button {
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #111827;
   border: none;
   border-radius: 10px;
-  background-color: rgb(61, 130, 249); 
-  color: white;
-  transition: transform 0.2s ease-in-out;
   cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
 
-  &:active {
-    transform: scale(1.1);
-  }
+.form button:hover {
+  background: #1f2937;
+}
 
-  &:hover {
-    background-color: rgb(52, 115, 222);
-  }
+.form button:active {
+  transform: scale(0.99);
 }
