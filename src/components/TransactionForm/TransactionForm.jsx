@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./TransactionForm.css";
 
 export default function TransactionForm() {
@@ -6,6 +7,12 @@ export default function TransactionForm() {
   const [amount, setAmount] = useState(1);
   const [date, setDate] = useState("");
   const [description, setDescription] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault;
+    navigate("/");
+  };
 
   return (
     <form className="form">
@@ -50,7 +57,7 @@ export default function TransactionForm() {
           required
         />
       </label>
-      <div className='text-area'>
+      <div className="text-area">
         <label>
           Description
           <textarea
@@ -61,7 +68,9 @@ export default function TransactionForm() {
           ></textarea>
         </label>
       </div>
-      <button type="submit">Add Transaction</button>
+      <button type="submit" onClick={(e) => handleSubmit(e)}>
+        Add Transaction
+      </button>
     </form>
   );
 }
