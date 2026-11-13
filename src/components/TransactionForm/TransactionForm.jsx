@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { addTransaction } from "../../store/useBudgetStore";
 import "./TransactionForm.css";
 
 export default function TransactionForm() {
@@ -12,6 +13,7 @@ export default function TransactionForm() {
   const handleSubmit = (e) => {
     e.preventDefault;
     navigate("/");
+    addTransaction(type, amount, date, description);
   };
 
   return (
