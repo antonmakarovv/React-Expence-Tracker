@@ -13,7 +13,7 @@ const budgetStore = (set) => ({
         ...state.transactions,
         {id, type, amount, date, description },
       ],
-    })),
+    }), false, 'addTransaction'),
 });
 
 const useBudgetStore = create(
