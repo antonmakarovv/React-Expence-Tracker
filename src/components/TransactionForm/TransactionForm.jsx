@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { addTransaction, useTransitions } from "../../store/useBudgetStore";
+import { addTransaction, useTransactions } from "../../store/useBudgetStore";
 import "./TransactionForm.css";
 
 export default function TransactionForm() {
@@ -9,7 +9,7 @@ export default function TransactionForm() {
   const [date, setDate] = useState("");
   const [description, setDescription] = useState("");
   const navigate = useNavigate();
-  const id = useTransitions().length;
+  const id = useTransactions().length;
   const dateRef = useRef(null);
 
   const handleSubmit = (e) => {

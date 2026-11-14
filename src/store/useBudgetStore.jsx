@@ -8,12 +8,16 @@ const initialValue = {
 const budgetStore = (set) => ({
   ...initialValue,
   addTransaction: (id, type, amount, date, description) =>
-    set((state) => ({
-      transactions: [
-        ...state.transactions,
-        {id, type, amount, date, description },
-      ],
-    }), false, 'addTransaction'),
+    set(
+      (state) => ({
+        transactions: [
+          ...state.transactions,
+          { id, type, amount, date, description },
+        ],
+      }),
+      false,
+      "addTransaction",
+    ),
 });
 
 const useBudgetStore = create(
@@ -26,7 +30,7 @@ const useBudgetStore = create(
   ),
 );
 
-export const useTransitions = () =>
+export const useTransactions = () =>
   useBudgetStore((state) => state.transactions);
 export const addTransaction = (id, type, amount, date, description) =>
   useBudgetStore.getState().addTransaction(id, type, amount, date, description);
