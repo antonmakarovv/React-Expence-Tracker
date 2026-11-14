@@ -1,26 +1,32 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { addTransaction, useTransactions } from "../../store/useBudgetStore";
+import { addTransaction, useTransactions, useEditingId, editTransaction } from "../../store/useBudgetStore";
 import "./TransactionForm.css";
 
 export default function TransactionForm() {
+  const editingId = useEditingId();
+  const transactions = useTransactions();
   const [type, setType] = useState("income");
-  const [amount, setAmount] = useState(1);
-  const [date, setDate] = useState("");
-  const [description, setDescription] = useState("");
+  const [amount, setAmount] = useState(editingId || editingId === 0 ? transactions[editingId].amount : 1);
+  const [date, setDate] = useState(editingId || editingId === 0  ? transactions[editingId].date : undefined);
+  const [description, setDescription] = useState(editingId || editingId === 0  ? transactions[editingId].description : '');
   const navigate = useNavigate();
-  const id = useTransactions().length;
+  const id = transactions.length;
   const dateRef = useRef(null);
 
   const handleSubmit = (e) => {
-    if (date === "") {
+    if (date === undefined) {
       dateRef.current.style.borderColor = "red";
       return;
     }
 
-    e.preventDefault;
+    e.preventDefault();
+    if (editingId || editingId === 0) {
+      editTransaction(editingId, type, amount, date, description);
+    } else {
+      addTransaction(id, type, amount, date, description)
+    }
     navigate("/");
-    addTransaction(id, type, amount, date, description);
   };
 
   return (
@@ -61,6 +67,7 @@ export default function TransactionForm() {
         <input
           type="date"
           ref={dateRef}
+          value={date}
           onChange={(e) => setDate(e.target.value)}
           name="date"
           required
@@ -78,7 +85,7 @@ export default function TransactionForm() {
         </label>
       </div>
       <button type="submit" onClick={(e) => handleSubmit(e)}>
-        Add Transaction
+        {editingId || editingId === 0 ? "Edit Transaction" : 'Add Transaction'}
       </button>
     </form>
   );

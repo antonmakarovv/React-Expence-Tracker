@@ -28,7 +28,7 @@
 }
 
 .outlet {
-  height: 90dvh;
+  height: max-content;
   display: flex;
   flex-direction: column;
   gap: 10px;

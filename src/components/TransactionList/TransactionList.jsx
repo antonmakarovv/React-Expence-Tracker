@@ -1,8 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { useTransactions } from "../../store/useBudgetStore";
+import { setEditingId } from "../../store/useBudgetStore";
 import "./TransactionList.css";
 
 export default function TransactionList() {
   const transactions = useTransactions();
+  const navigate = useNavigate()
 
   return (
     <ul className="list">
@@ -18,8 +21,12 @@ export default function TransactionList() {
               : `- ${transaction.amount}`}
           </p>
           <p className="date">{transaction.date}</p>
+          <p className='description'>{transaction.description}</p>
           <div className="actions">
-            <button className="button">Edit</button>
+            <button className="button" onClick={() => {
+              setEditingId(transaction.id)
+              navigate('/transaction_form')
+            }}>Edit</button>
             <button className="button danger">Delete</button>
           </div>
         </li>

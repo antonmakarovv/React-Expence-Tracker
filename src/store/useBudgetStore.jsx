@@ -3,6 +3,7 @@ import { devtools, persist, createJSONStorage } from "zustand/middleware";
 
 const initialValue = {
   transactions: [],
+  editingId: null,
 };
 
 const budgetStore = (set) => ({
@@ -18,6 +19,27 @@ const budgetStore = (set) => ({
       false,
       "addTransaction",
     ),
+  editTransaction: (id, type, amount, date, description) => {
+    set((state) => ({
+      transactions: state.transactions.map((transaction) => 
+        transaction.id === id ?
+          {...transaction,  type, amount, date, description}
+          : transaction
+      ),
+    }), false, 'editTransaction');
+  },
+  setEditingId: (id) => {
+    set(
+      () => ({
+        editingId: id,
+      }),
+      false,
+      "setEditingTask",
+    );
+  },
+  resetEditingId: () => {
+    set(() => ({editingId: null}), false, 'resetEditingId')
+  }
 });
 
 const useBudgetStore = create(
@@ -34,3 +56,10 @@ export const useTransactions = () =>
   useBudgetStore((state) => state.transactions);
 export const addTransaction = (id, type, amount, date, description) =>
   useBudgetStore.getState().addTransaction(id, type, amount, date, description);
+export const editTransaction = (id, type, amount, date, description) =>
+  useBudgetStore
+    .getState()
+    .editTransaction(id, type, amount, date, description);
+export const setEditingId = (id) => useBudgetStore.getState().setEditingId(id);
+export const useEditingId = () => useBudgetStore((state) => state.editingId);
+export const resetEditingId = () => useBudgetStore.getState().resetEditingId()
