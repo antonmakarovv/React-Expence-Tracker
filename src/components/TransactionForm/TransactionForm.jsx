@@ -1,17 +1,18 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { addTransaction, useTransactions, useEditingId, editTransaction } from "../../store/useBudgetStore";
+import { useTransactions, useNextId, useEditingId, editTransaction, addTransaction, resetEditingId } from "../../store/useBudgetStore";
 import "./TransactionForm.css";
 
 export default function TransactionForm() {
   const editingId = useEditingId();
   const transactions = useTransactions();
+  const editingEl = transactions.find((t) => t.id === editingId)
   const [type, setType] = useState("income");
-  const [amount, setAmount] = useState(editingId || editingId === 0 ? transactions[editingId].amount : 1);
-  const [date, setDate] = useState(editingId || editingId === 0  ? transactions[editingId].date : undefined);
-  const [description, setDescription] = useState(editingId || editingId === 0  ? transactions[editingId].description : '');
+  const [amount, setAmount] = useState(editingId !== null ? editingEl.amount : 1);
+  const [date, setDate] = useState(editingId !== null ? editingEl.date : undefined);
+  const [description, setDescription] = useState(editingId !== null  ? editingEl.description : '');
   const navigate = useNavigate();
-  const id = transactions.length;
+  const id = useNextId()
   const dateRef = useRef(null);
 
   const handleSubmit = (e) => {
@@ -21,10 +22,13 @@ export default function TransactionForm() {
     }
 
     e.preventDefault();
-    if (editingId || editingId === 0) {
+    if (editingId !== null) {
       editTransaction(editingId, type, amount, date, description);
+      resetEditingId()
+
     } else {
-      addTransaction(id, type, amount, date, description)
+      addTransaction(id, type, amount, date, description); 
+      resetEditingId()
     }
     navigate("/");
   };
@@ -85,7 +89,7 @@ export default function TransactionForm() {
         </label>
       </div>
       <button type="submit" onClick={(e) => handleSubmit(e)}>
-        {editingId || editingId === 0 ? "Edit Transaction" : 'Add Transaction'}
+        {editingId !== null? "Edit Transaction" : 'Add Transaction'}
       </button>
     </form>
   );
