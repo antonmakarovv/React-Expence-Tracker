@@ -9,13 +9,13 @@ export default function TransactionForm() {
   const [date, setDate] = useState("");
   const [description, setDescription] = useState("");
   const navigate = useNavigate();
-  const id = useTransitions().length; 
+  const id = useTransitions().length;
   const dateRef = useRef(null);
 
   const handleSubmit = (e) => {
-    if (date === '') {
-      dateRef.current.style.borderColor = 'red';
-      return
+    if (date === "") {
+      dateRef.current.style.borderColor = "red";
+      return;
     }
 
     e.preventDefault;
