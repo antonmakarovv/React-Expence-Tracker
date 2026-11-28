@@ -7,9 +7,10 @@ export default function TransactionList() {
   const transactions = useTransactions();
   const navigate = useNavigate();
 
-  return (
-    <ul className="list">
-      {transactions.map((transaction) => (
+  return (<ul className="list">
+      {transactions.length === 0 ?
+       <li className='plug'>Пока пусто, добавьте первую транзакцию</li> :
+       transactions.map((transaction) => (
         <li className="item" key={transaction.id}>
           <p
             className={`amount ${
@@ -43,6 +44,5 @@ export default function TransactionList() {
           </div>
         </li>
       ))}
-    </ul>
-  );
+    </ul>)
 }

@@ -90,6 +90,13 @@
   color: #dc2626;
 }
 
+.plug {
+  text-align: center;
+  margin: 20px;
+  color: #6b7280;
+  font-size: 20px;
+}
+
 @media screen and (max-width: 700px) {
   .item {
     flex-direction: column;

@@ -37,7 +37,7 @@ const budgetStore = (set) => ({
   deleteTransaction: (id) => {
     set((state) => ({
       transactions: state.transactions.filter((transaction) => transaction.id !== id)
-    }))
+    }), false, 'deleteTransaction');
   },
   setEditingId: (id) => {
     set(
@@ -66,17 +66,14 @@ const useBudgetStore = create(
   ),
 );
 
-export const useTransactions = () =>
-  useBudgetStore((state) => state.transactions);
+export const useTransactions = () => useBudgetStore((state) => state.transactions);
 export const useEditingId = () => useBudgetStore((state) => state.editingId);
 export const useNextId = () => useBudgetStore((state) => state.nextId)
+export const setEditingId = (id) => useBudgetStore.getState().setEditingId(id);
+export const resetEditingId = () => useBudgetStore.getState().resetEditingId();
 export const addTransaction = (id, type, amount, date, description) =>
   useBudgetStore.getState().addTransaction(id, type, amount, date, description);
 export const editTransaction = (id, type, amount, date, description) =>
-  useBudgetStore
-    .getState()
-    .editTransaction(id, type, amount, date, description);
+  useBudgetStore.getState().editTransaction(id, type, amount, date, description);
 export const deleteTransaction = (id) =>
   useBudgetStore.getState().deleteTransaction(id)
-export const setEditingId = (id) => useBudgetStore.getState().setEditingId(id);
-export const resetEditingId = () => useBudgetStore.getState().resetEditingId();

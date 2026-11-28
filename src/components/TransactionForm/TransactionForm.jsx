@@ -25,7 +25,6 @@ export default function TransactionForm() {
     if (editingId !== null) {
       editTransaction(editingId, type, amount, date, description);
       resetEditingId()
-
     } else {
       addTransaction(id, type, amount, date, description); 
       resetEditingId()
