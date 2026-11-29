@@ -7,7 +7,7 @@ export default function TransactionForm() {
   const editingId = useEditingId();
   const transactions = useTransactions();
   const editingEl = transactions.find((t) => t.id === editingId)
-  const [type, setType] = useState("income");
+  const [type, setType] = useState(editingId !== null ? editingEl.type : 'income');
   const [amount, setAmount] = useState(editingId !== null ? editingEl.amount : 1);
   const [date, setDate] = useState(editingId !== null ? editingEl.date : undefined);
   const [description, setDescription] = useState(editingId !== null  ? editingEl.description : '');
@@ -40,7 +40,7 @@ export default function TransactionForm() {
             type="radio"
             name="type"
             value="income"
-            defaultChecked
+            defaultChecked={type === 'income' ? true : false}
             onChange={(e) => setType(e.target.value)}
           />
           Income
@@ -50,6 +50,7 @@ export default function TransactionForm() {
             type="radio"
             name="type"
             value="expense"
+            defaultChecked={type === 'expense' ? true : false}
             onChange={(e) => setType(e.target.value)}
           />
           Expense

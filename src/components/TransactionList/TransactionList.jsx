@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { useTransactions } from "../../store/useBudgetStore";
 import { setEditingId, deleteTransaction } from "../../store/useBudgetStore";
+import { useCurrency } from "../../store/useSettingsStore";
 import "./TransactionList.css";
 
 export default function TransactionList() {
   const transactions = useTransactions();
+  const currency = useCurrency()
   const navigate = useNavigate();
 
   return (<ul className="list">
@@ -18,8 +20,8 @@ export default function TransactionList() {
             }`}
           >
             {transaction.type === "income"
-              ? `+ ${transaction.amount}`
-              : `- ${transaction.amount}`}
+              ? `+ ${transaction.amount} ${currency}`
+              : `- ${transaction.amount} ${currency}`}
           </p>
           <p className="date">{transaction.date}</p>
           <p className="description">{transaction.description}</p>

@@ -1,8 +1,10 @@
 import { useTransactions } from "../../store/useBudgetStore";
+import { useCurrency } from "../../store/useSettingsStore";
 import "./SummaryCards.css";
 
 export default function SummaryCards() {
   const transactions = useTransactions();
+  const currency = useCurrency()
 
   const getBalance = () => {
     let balance = 0;
@@ -45,15 +47,15 @@ export default function SummaryCards() {
     <div className="summary">
       <div className="card">
         <span className="label">Balance</span>
-        <h2 className="value">{getBalance()}</h2>
+        <h2 className="value">{getBalance()} {currency}</h2>
       </div>
       <div className="card income">
         <span className="label">Income</span>
-        <h2 className="value">{getIncome()}</h2>
+        <h2 className="value">{getIncome()} {currency}</h2>
       </div>
       <div className="card expense">
         <span className="label">Expense</span>
-        <h2 className="value">{getExpense()}</h2>
+        <h2 className="value">{getExpense()} {currency}</h2>
       </div>
     </div>
   );
