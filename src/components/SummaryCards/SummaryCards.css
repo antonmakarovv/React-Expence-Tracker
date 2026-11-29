@@ -42,3 +42,31 @@
 .expense .value {
   color: #dc2626;
 }
+
+.summary.dark {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.summary.dark .card {
+  background: #111827;
+  border-color: #374151;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.summary.dark .card .label {
+  color: #9ca3af;
+}
+
+.summary.dark .card .value {
+  color: #f9fafb;
+}
+
+.summary.dark .card.income .value {
+  color: #34d399;
+}
+
+.summary.dark .card.expense .value {
+  color: #f87171;
+}

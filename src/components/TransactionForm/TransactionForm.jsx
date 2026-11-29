@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTransactions, useNextId, useEditingId, editTransaction, addTransaction, resetEditingId } from "../../store/useBudgetStore";
+import { useTheme } from "../../store/useSettingsStore";
 import "./TransactionForm.css";
 
 export default function TransactionForm() {
@@ -14,6 +15,7 @@ export default function TransactionForm() {
   const navigate = useNavigate();
   const id = useNextId()
   const dateRef = useRef(null);
+  const theme = useTheme()
 
   const handleSubmit = (e) => {
     if (date === undefined) {
@@ -33,7 +35,7 @@ export default function TransactionForm() {
   };
 
   return (
-    <form className="form">
+    <form className={`form  ${theme === 'dark' ? 'dark' : ''}`}>
       <div>
         <label>
           <input

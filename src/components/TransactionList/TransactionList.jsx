@@ -2,14 +2,16 @@ import { useNavigate } from "react-router-dom";
 import { useTransactions } from "../../store/useBudgetStore";
 import { setEditingId, deleteTransaction } from "../../store/useBudgetStore";
 import { useCurrency } from "../../store/useSettingsStore";
+import { useTheme } from "../../store/useSettingsStore";
 import "./TransactionList.css";
 
 export default function TransactionList() {
   const transactions = useTransactions();
   const currency = useCurrency()
   const navigate = useNavigate();
+  const theme = useTheme()
 
-  return (<ul className="list">
+  return (<ul className={`list  ${theme === 'dark' ? 'dark' : ''}`}>
       {transactions.length === 0 ?
        <li className='plug'>Пока пусто, добавьте первую транзакцию</li> :
        transactions.map((transaction) => (

@@ -2,9 +2,11 @@ import "./Setting.css";
 import { useTheme, useCurrency, setCurrency, setTheme } from "../../store/useSettingsStore";
 
 export default function Setting() {
+  const theme = useTheme()
+
   return (
     <>
-      <label>
+      <label className={theme === 'dark' ? 'dark' : ''}>
         Валюта
         <select onChange={(e) => setCurrency(e.target.value)}>
           <option value="₽" selected={useCurrency() === '₽' ? true : false}>RUB ₽</option>
@@ -12,22 +14,22 @@ export default function Setting() {
           <option value="€" selected={useCurrency() === '€' ? true : false}>EUR €</option>
         </select>
       </label>
-      <div>
+      <div className={theme === 'dark' ? 'dark' : ''}>
         <p>Тема</p>
-        <label>
+        <label className={theme === 'dark' ? 'dark' : ''}>
           Light
           <input
-            defaultChecked={useTheme() === 'light' ? true : false}
+            defaultChecked={theme === 'light' ? true : false}
             type="radio"
             name="theme"
             value="light"
             onChange={(e) => setTheme(e.target.value)}
           />
         </label>
-        <label>
+        <label className={theme === 'dark' ? 'dark' : ''}>
           Dark
           <input
-            defaultChecked={useTheme() === 'dark' ? true : false}
+            defaultChecked={theme === 'dark' ? true : false}
             type="radio"
             name="theme"
             value="dark"

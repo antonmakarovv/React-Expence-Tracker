@@ -1,11 +1,15 @@
 import { Outlet, NavLink } from "react-router-dom";
 import { resetEditingId } from "../../store/useBudgetStore";
 import { useTheme } from "../../store/useSettingsStore";
+import { useEffect } from "react";
 import './Layout.css'
 
 export default function Layout() {
   const theme = useTheme()
 
+  useEffect(() => {
+    document.body.classList.toggle('dark', theme === 'dark')
+  }, [theme])
 
   return (
     <div>

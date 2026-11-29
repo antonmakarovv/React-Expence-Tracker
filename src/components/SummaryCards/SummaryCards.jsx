@@ -1,10 +1,12 @@
 import { useTransactions } from "../../store/useBudgetStore";
 import { useCurrency } from "../../store/useSettingsStore";
+import { useTheme } from "../../store/useSettingsStore";
 import "./SummaryCards.css";
 
 export default function SummaryCards() {
   const transactions = useTransactions();
   const currency = useCurrency()
+  const theme = useTheme();
 
   const getBalance = () => {
     let balance = 0;
@@ -44,7 +46,7 @@ export default function SummaryCards() {
   };
 
   return (
-    <div className="summary">
+    <div className={`summary  ${theme === 'dark' ? 'dark' : ''}`}>
       <div className="card">
         <span className="label">Balance</span>
         <h2 className="value">{getBalance()} {currency}</h2>

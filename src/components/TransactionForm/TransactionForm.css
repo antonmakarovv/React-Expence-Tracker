@@ -124,3 +124,59 @@
 .form button:active {
   transform: scale(0.99);
 }
+
+.form.dark {
+  color: #f9fafb;
+  background: #111827;
+  border-color: #374151;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.form.dark > div label {
+  color: #d1d5db;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.form.dark > div label:hover {
+  color: #ffffff;
+  background: #374151;
+  border-color: #4b5563;
+}
+
+.form.dark > div label:has(input:checked) {
+  color: #bfdbfe;
+  background: #1e3a8a;
+  border-color: #60a5fa;
+}
+
+.form.dark input[type="radio"] {
+  accent-color: #60a5fa;
+}
+
+.form.dark > label,
+.form.dark .text-area label {
+  color: #9ca3af;
+}
+
+.form.dark input:not([type="radio"]),
+.form.dark .text-area textarea {
+  color: #f9fafb;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.form.dark input:not([type="radio"]):focus,
+.form.dark .text-area textarea:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+.form.dark button {
+  color: #ffffff;
+  background: #1e3a8a;
+}
+
+.form.dark button:hover {
+  background: #2563eb;
+}

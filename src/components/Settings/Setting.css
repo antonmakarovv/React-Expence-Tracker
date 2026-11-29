@@ -101,3 +101,60 @@
     padding: 20px;
   }
 }
+
+.outlet > label.dark:has(> select),
+.outlet > div.dark:has(> p + label > input[name="theme"]) {
+  background: #111827;
+  border-color: #374151;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.outlet > label.dark:has(> select) {
+  color: #9ca3af;
+}
+
+.outlet > label.dark:has(> select) select {
+  color: #f9fafb;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.outlet > label.dark:has(> select) select option {
+  color: #f9fafb;
+  background: #1f2937;
+}
+
+.outlet > label.dark:has(> select) select:hover {
+  border-color: #4b5563;
+}
+
+.outlet > label.dark:has(> select) select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+.outlet > div.dark:has(> p + label > input[name="theme"]) > p {
+  color: #9ca3af;
+}
+
+.outlet > div.dark:has(> p + label > input[name="theme"]) > label {
+  color: #d1d5db;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.outlet > div.dark:has(> p + label > input[name="theme"]) > label:hover {
+  color: #ffffff;
+  background: #374151;
+  border-color: #4b5563;
+}
+
+.outlet > div.dark:has(> p + label > input[name="theme"]) > label:has(input:checked) {
+  color: #bfdbfe;
+  background: #1e3a8a;
+  border-color: #60a5fa;
+}
+
+.outlet > div.dark:has(> p + label > input[name="theme"]) input[type="radio"] {
+  accent-color: #60a5fa;
+}
