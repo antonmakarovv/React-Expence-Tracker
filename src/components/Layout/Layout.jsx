@@ -1,16 +1,20 @@
 import { Outlet, NavLink } from "react-router-dom";
 import { resetEditingId } from "../../store/useBudgetStore";
+import { useTheme } from "../../store/useSettingsStore";
 import './Layout.css'
 
 export default function Layout() {
+  const theme = useTheme()
+
+
   return (
     <div>
-      <header className='index header'>
+      <header className={`index header ${theme === 'dark' ? 'dark' : ''}`}>
         <h1>Личный бюджет</h1>
         <nav className='nav'>
-          <NavLink className='navLink' onClick={() => resetEditingId()} to='/'>Главная</NavLink>
-          <NavLink className='navLink' onClick={() => resetEditingId()} to='/transaction_form'>Добавить</NavLink>
-          <NavLink className='navLink' to='/setting'>Настройки</NavLink>
+          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} onClick={() => resetEditingId()} to='/'>Главная</NavLink>
+          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} onClick={() => resetEditingId()} to='/transaction_form'>Добавить</NavLink>
+          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} to='/setting'>Настройки</NavLink>
         </nav>
       </header>
       <main className='index outlet'>
