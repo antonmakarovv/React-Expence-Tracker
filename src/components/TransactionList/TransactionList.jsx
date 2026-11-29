@@ -13,7 +13,7 @@ export default function TransactionList() {
 
   return (<ul className={`list  ${theme === 'dark' ? 'dark' : ''}`}>
       {transactions.length === 0 ?
-       <li className='plug'>Пока пусто, добавьте первую транзакцию</li> :
+       <li className='plug'>It’s empty for now, add the first transaction.</li> :
        transactions.map((transaction) => (
         <li className="item" key={transaction.id}>
           <p

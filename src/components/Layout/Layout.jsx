@@ -14,11 +14,11 @@ export default function Layout() {
   return (
     <div>
       <header className={`index header ${theme === 'dark' ? 'dark' : ''}`}>
-        <h1>Личный бюджет</h1>
+        <h1>Personal Budget</h1>
         <nav className='nav'>
-          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} onClick={() => resetEditingId()} to='/'>Главная</NavLink>
-          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} onClick={() => resetEditingId()} to='/transaction_form'>Добавить</NavLink>
-          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} to='/setting'>Настройки</NavLink>
+          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} onClick={() => resetEditingId()} to='/'>Main</NavLink>
+          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} onClick={() => resetEditingId()} to='/transaction_form'>Add</NavLink>
+          <NavLink className={`navLink  ${theme === 'dark' ? 'dark' : ''}`} to='/setting'>Settings</NavLink>
         </nav>
       </header>
       <main className='index outlet'>

@@ -7,7 +7,7 @@ export default function Setting() {
   return (
     <>
       <label className={theme === 'dark' ? 'dark' : ''}>
-        Валюта
+        Currency
         <select onChange={(e) => setCurrency(e.target.value)}>
           <option value="₽" selected={useCurrency() === '₽' ? true : false}>RUB ₽</option>
           <option value="$" selected={useCurrency() === '$' ? true : false}>USDT $</option>
@@ -15,7 +15,7 @@ export default function Setting() {
         </select>
       </label>
       <div className={theme === 'dark' ? 'dark' : ''}>
-        <p>Тема</p>
+        <p>Theme</p>
         <label className={theme === 'dark' ? 'dark' : ''}>
           Light
           <input
